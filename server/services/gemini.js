@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY;
+console.log("Gemini key exists:", !!apiKey);
 
 /**
  * Helper to wrap a promise with a timeout.
@@ -25,7 +26,7 @@ export async function generateItinerary(userPrompt) {
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
-    model: 'gemini-3.5-flash',
+    model: 'gemini-2.5-flash',
     systemInstruction: `You are an expert travel planning API. 
 Rules:
 1. Return ONLY valid JSON.
@@ -78,11 +79,19 @@ Expected JSON Schema:
   });
 
   // Set timeout to 25 seconds
-  const response = await withTimeout(apiCall, 25000, 'Gemini API call timed out after 25 seconds');
-  const text = response.response.text();
-  return text;
-}
+  console.log("Calling Gemini...");
 
+const response = await withTimeout(
+  apiCall,
+  25000,
+  'Gemini API call timed out after 25 seconds'
+);
+
+console.log("Gemini responded.");
+
+const text = await response.response.text();
+return text;
+}
 /**
  * Regenerates a single day of an existing itinerary.
  */
@@ -93,7 +102,7 @@ export async function regenerateDayItinerary(currentItinerary, dayNumber, userRe
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
-    model: 'gemini-3.5-flash',
+    model: 'gemini-2.5-flash',
     systemInstruction: `You are an expert travel planning API. 
 Your task is to regenerate ONLY a single day of an existing itinerary based on the user's request.
 Rules:
@@ -138,7 +147,16 @@ Regenerate Day ${dayNumber} strictly following the instructions.
   });
 
   // Set timeout to 25 seconds
-  const response = await withTimeout(apiCall, 25000, 'Gemini API call timed out after 25 seconds');
-  const text = response.response.text();
-  return text;
+ console.log("Calling Gemini for regenerate...");
+
+const response = await withTimeout(
+  apiCall,
+  25000,
+  'Gemini API call timed out after 25 seconds'
+);
+
+console.log("Gemini regenerate completed.");
+
+const text = await response.response.text();
+return text;
 }
