@@ -26,7 +26,7 @@ export async function generateItinerary(userPrompt) {
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash',
     systemInstruction: `You are an expert travel planning API. 
 Rules:
 1. Return ONLY valid JSON.
@@ -102,7 +102,7 @@ export async function regenerateDayItinerary(currentItinerary, dayNumber, userRe
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash',
     systemInstruction: `You are an expert travel planning API. 
 Your task is to regenerate ONLY a single day of an existing itinerary based on the user's request.
 Rules:
