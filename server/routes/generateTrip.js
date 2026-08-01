@@ -66,8 +66,12 @@ router.post('/generate', async (req, res) => {
       status: 'success'
     });
 
-  } catch (error) {
-    console.error('Error generating trip:', error);
+  }  catch (error) {
+    console.error("========== GEMINI ERROR ==========");
+    console.error(error);
+    console.error("Message:", error.message);
+    console.error("Stack:", error.stack);
+    console.error("==================================");
     
     let statusCode = 500;
     let message = error.message || 'An internal server error occurred.';
